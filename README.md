@@ -1,29 +1,40 @@
-# SentinelTrap — AI-Powered Adaptive Honeypots
+# SentinelTrap — Adaptive Honeypot Intelligence Platform
 
-SentinelTrap is a defensive prototype concept for the Tamil Nadu Police Hackathon. It demonstrates how an adaptive honeypot can detect suspicious behaviour, classify attacker activity, change a controlled deception profile, preserve synthetic evidence, and support analyst decision-making.
+Hackathon prototype for the theme "AI-Powered Adaptive Honeypots for Police Cyber-Defence".
 
-## Safety notice
+## Defensive simulation only
 
-This repository is for defensive demonstration only. It uses synthetic data and simulated attack events. It must not be connected to real police networks, external targets, real credentials, malware infrastructure, or unauthorised scanning systems.
+SentinelTrap is a **demonstration**. It does not connect to any police network, external
+target, real credential or attack infrastructure, and it performs no scanning, exploitation
+or malware execution. Every session, event, indicator and evidence record is **synthetic**
+and generated in the browser. Source addresses come only from the reserved documentation
+ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) and domains use reserved names
+(`.example`, `.test`, `.invalid`). "Emergency shutdown" and "isolate" change simulated state only.
 
-## Repository contents
+The "AI" in this prototype is a deterministic rule set (`src/sim/risk.ts`): each observed
+signal has a fixed weight and the risk score is their capped sum. No external AI API is
+called and no credentials are needed. Figures such as detection time are simulated values,
+not measured results; a trained model and real deployment are proposed capabilities.
 
-- `docs/AI-Powered_Honeypots_Competition_Abstract.docx` — full technical architecture proposal.
-- `architecture/honeypot_architecture.png` — rendered system architecture diagram.
-- `architecture/honeypot_architecture.mmd` — editable Mermaid source for the diagram.
-- `prompts/antigravity-prototype-prompt.md` — build prompt for generating the SentinelTrap demonstration prototype in Antigravity.
+## Run
 
-## Prototype story
+```sh
+npm install && npm run dev
+```
 
-The demonstration follows this cycle:
+Tests: `npm test`
 
-1. A synthetic actor enters the isolated deception zone.
-2. The honeypot records session, command, process, file, and network events.
-3. Behaviour is classified and assigned a risk score.
-4. A bounded policy engine recommends a safe deception change.
-5. An analyst approves or rejects the recommendation.
-6. Synthetic threat intelligence and evidence records are generated.
+## Demo flow
 
-## Intended demo message
+Open **Guided demo** in the header for a 12-step checklist, or:
 
-**Detect early. Understand behaviour. Adapt safely. Preserve evidence.**
+1. Overview → **Start Attack Simulation** (reconnaissance, credential abuse and privilege escalation follow in order).
+2. Open the highest-risk session; read the timeline and AI explanation.
+3. **Approve recommended action**, then open Adaptive Deception to see the new profile.
+4. Open Threat Intelligence and Digital Evidence; export the synthetic reports.
+
+## Structure
+
+- `src/sim/` — data model (`types.ts`), scenarios and profiles, risk rules, simulation engine and store, exports
+- `src/routes/` — the nine pages
+- `src/components/` — console shell, guided demo, shared UI
